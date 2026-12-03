@@ -1,0 +1,340 @@
+{
+  "proposals": [
+    {
+      "name": "Softmax attention",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["exp",4,-1],["norm",5,-1],["apply",6,3],["lin",7,-1]],
+      "heads": 4,
+      "nearest_design": "Transformer (Vaswani et al., 2017).",
+      "rationale": "Standard content-addressed baseline; separate heads can specialize in recall, copying, and language context."
+    },
+    {
+      "name": "Tied similarity attention",
+      "program": [["lin",0,-1],["score",1,1],["exp",2,-1],["norm",3,-1],["apply",4,0],["lin",5,-1]],
+      "heads": 1,
+      "nearest_design": "Transformer attention with tied query/key projections and identity values.",
+      "rationale": "Saves projections to permit greater width, while testing whether symmetric content similarity is sufficient."
+    },
+    {
+      "name": "Raw dot-product memory",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["apply",4,3],["norm",5,-1],["lin",6,-1]],
+      "heads": 4,
+      "nearest_design": "Linear Transformer (Katharopoulos et al., 2020), using signed identity features without attention normalization.",
+      "rationale": "Preserves additive associative contributions; output normalization may control their growth."
+    },
+    {
+      "name": "Signed normalized attention",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["norm",4,-1],["apply",5,3],["lin",6,-1]],
+      "heads": 4,
+      "nearest_design": "Linear attention; signed absolute-row normalization is a variant.",
+      "rationale": "Allows subtractive retrieval while bounding each attention row's absolute mass."
+    },
+    {
+      "name": "ReLU sparse attention",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["relu",4,-1],["norm",5,-1],["apply",6,3],["lin",7,-1]],
+      "heads": 4,
+      "nearest_design": "ReLU attention; normalization differs across published variants.",
+      "rationale": "Exactly removes negative matches and tests sparse positive retrieval without exponential sharpening."
+    },
+    {
+      "name": "Squared similarity attention",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["square",4,-1],["norm",5,-1],["apply",6,3],["lin",7,-1]],
+      "heads": 4,
+      "nearest_design": "Polynomial-kernel attention; related to TaylorShift, but not its full kernel.",
+      "rationale": "Tests second-order matching with bounded row mass; opposite-sign matches intentionally become indistinguishable."
+    },
+    {
+      "name": "Sigmoid accumulation attention",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["sigmoid",4,-1],["apply",5,3],["norm",6,-1],["lin",7,-1]],
+      "heads": 4,
+      "nearest_design": "Sigmoid Attention (Ramapuram et al., 2024), with output normalization and no explicit length bias.",
+      "rationale": "Independent pair gates allow several relevant positions to contribute without softmax competition."
+    },
+    {
+      "name": "Hard associative lookup",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["hardmax",4,-1],["apply",5,3],["lin",6,-1]],
+      "heads": 4,
+      "nearest_design": "Hard attention, with a straight-through estimator instead of sampling-based training.",
+      "rationale": "Tests discrete retrieval suited to exact recall and copying, with potentially difficult optimization."
+    },
+    {
+      "name": "Normalized query-key attention",
+      "program": [["lin",0,-1],["norm",1,-1],["lin",0,-1],["norm",3,-1],["lin",0,-1],["score",2,4],["exp",6,-1],["norm",7,-1],["apply",8,5],["lin",9,-1]],
+      "heads": 4,
+      "nearest_design": "QKNorm (Henry et al., 2020); uses layer normalization rather than its L2 normalization.",
+      "rationale": "Controls query/key magnitude before matching, potentially improving training consistency across model sizes."
+    },
+    {
+      "name": "Differential retrieval",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,3],["exp",4,-1],["norm",5,-1],["apply",6,0],["score",2,3],["exp",8,-1],["norm",9,-1],["apply",10,0],["sub",7,11]],
+      "heads": 4,
+      "nearest_design": "Differential Transformer; shared keys, identity values, and fixed unit subtraction.",
+      "rationale": "Subtracts two retrieval distributions to suppress common distractors and emphasize distinguishing evidence."
+    },
+    {
+      "name": "Soft-minus-hard context",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["exp",4,-1],["norm",5,-1],["apply",6,3],["hardmax",4,-1],["apply",8,3],["sub",7,9],["lin",10,-1]],
+      "heads": 4,
+      "nearest_design": "Unknown, not evidence of novelty.",
+      "rationale": "Exposes the difference between distributed context and the strongest match, potentially encoding ambiguity."
+    },
+    {
+      "name": "Mixed polynomial attention",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["square",4,-1],["add",4,5],["norm",6,-1],["apply",7,3],["lin",8,-1]],
+      "heads": 4,
+      "nearest_design": "TaylorShift; a signed linear-plus-quadratic kernel without its constant term or coefficients.",
+      "rationale": "Combines directional similarity and second-order matching while retaining some negative weights."
+    },
+    {
+      "name": "Agreement-filtered attention",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["score",0,0],["relu",4,-1],["relu",5,-1],["mul",6,7],["norm",8,-1],["apply",9,3],["lin",10,-1]],
+      "heads": 4,
+      "nearest_design": "Product-kernel attention; this particular combination is unknown, not evidence of novelty.",
+      "rationale": "Requires agreement between learned matching and input-space similarity, potentially rejecting distractors."
+    },
+    {
+      "name": "Repeated attention diffusion",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["exp",4,-1],["norm",5,-1],["apply",6,3],["apply",6,7],["lin",8,-1]],
+      "heads": 4,
+      "nearest_design": "Repeated graph-attention propagation using a shared attention matrix.",
+      "rationale": "Adds a second causal retrieval hop without additional projections, testing compositional context propagation."
+    },
+    {
+      "name": "Previous-key current-value attention",
+      "program": [["shift",0,-1],["lin",0,-1],["lin",1,-1],["lin",0,-1],["score",2,3],["exp",5,-1],["norm",6,-1],["apply",7,4],["lin",8,-1]],
+      "heads": 4,
+      "nearest_design": "Induction-head mechanism described by Olsson et al. (2022), with explicit shifted keys.",
+      "rationale": "Directly aligns a preceding key token with its following value, matching associative-pair structure."
+    },
+    {
+      "name": "Current-key previous-value attention",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["shift",3,-1],["score",1,2],["exp",5,-1],["norm",6,-1],["apply",7,4],["lin",8,-1]],
+      "heads": 4,
+      "nearest_design": "Transformer attention with explicitly shifted values.",
+      "rationale": "Retrieves predecessors of matched tokens, useful when markers or delimiters follow relevant content."
+    },
+    {
+      "name": "One-step linear mixer",
+      "program": [["shift",0,-1],["lin",1,-1]],
+      "heads": 1,
+      "nearest_design": "Causal convolution with a single delayed tap.",
+      "rationale": "Minimal temporal baseline preserves width and tests how much the shared FFN can learn from local context."
+    },
+    {
+      "name": "Three-tap causal convolution",
+      "program": [["lin",0,-1],["shift",0,-1],["lin",2,-1],["shift",2,-1],["lin",4,-1],["add",1,3],["add",6,5]],
+      "heads": 1,
+      "nearest_design": "Causal temporal convolution, as used in Temporal Convolutional Networks.",
+      "rationale": "Allocates distinct learned maps to three adjacent positions for byte patterns and marker detection."
+    },
+    {
+      "name": "Temporal curvature",
+      "program": [["shift",0,-1],["sub",0,1],["shift",2,-1],["sub",2,3],["lin",4,-1]],
+      "heads": 1,
+      "nearest_design": "Fixed second-difference temporal convolution followed by channel mixing.",
+      "rationale": "Highlights changes in local transitions, potentially distinguishing boundaries and repeated-byte structure."
+    },
+    {
+      "name": "Gated previous token",
+      "program": [["shift",0,-1],["lin",1,-1],["lin",0,-1],["sigmoid",3,-1],["mul",2,4],["lin",5,-1]],
+      "heads": 1,
+      "nearest_design": "Gated convolutional networks (Dauphin et al., 2017), with separate current-token gating.",
+      "rationale": "Lets the current token selectively expose preceding content, a useful primitive for marked copying."
+    },
+    {
+      "name": "Prefix averaging mixer",
+      "program": [["lin",0,-1],["cummean",1,-1],["lin",2,-1]],
+      "heads": 1,
+      "nearest_design": "Average Attention Network (Zhang et al., 2018), simplified to causal averaging.",
+      "rationale": "Provides inexpensive full-prefix statistics while reserving parameter budget for width."
+    },
+    {
+      "name": "Fixed exponential memory",
+      "program": [["lin",0,-1],["decay",1,-1],["lin",2,-1]],
+      "heads": 1,
+      "nearest_design": "Linear Recurrent Unit (Orvieto et al., 2023), restricted to a fixed scalar transition.",
+      "rationale": "Tests a stable recency-weighted state for language modeling, with limited long-range recall capacity."
+    },
+    {
+      "name": "Gated exponential memory",
+      "program": [["lin",0,-1],["sigmoid",1,-1],["lin",0,-1],["mul",2,3],["decay",4,-1],["lin",0,-1],["sigmoid",6,-1],["mul",5,7],["lin",8,-1]],
+      "heads": 1,
+      "nearest_design": "RWKV-inspired gated recurrent mixing; fixed decay and no RWKV normalization.",
+      "rationale": "Separates selective writing and reading around a fixed memory, targeting marked content retention."
+    },
+    {
+      "name": "Soft event-frequency memory",
+      "program": [["lin",0,-1],["sigmoid",1,-1],["cummean",2,-1],["lin",3,-1]],
+      "heads": 1,
+      "nearest_design": "Deep Sets (Zaheer et al., 2017), adapted to causal mean aggregation.",
+      "rationale": "Accumulates learned event frequencies; positional information could help the FFN infer prefix counts."
+    },
+    {
+      "name": "Query-modulated prefix state",
+      "program": [["lin",0,-1],["cummean",1,-1],["lin",0,-1],["mul",2,3],["lin",4,-1]],
+      "heads": 1,
+      "nearest_design": "Gated pooling; related to Average Attention Network, with multiplicative query conditioning.",
+      "rationale": "Allows the current token to select channels of a shared prefix summary."
+    },
+    {
+      "name": "Learned recurrent high-pass",
+      "program": [["lin",0,-1],["decay",1,-1],["lin",2,-1],["sub",1,3],["norm",4,-1],["lin",5,-1]],
+      "heads": 1,
+      "nearest_design": "Linear state-space filtering with a direct feedthrough path.",
+      "rationale": "Subtracts a learned recent-history estimate to emphasize surprising tokens and transitions."
+    },
+    {
+      "name": "Cascaded exponential filter",
+      "program": [["lin",0,-1],["decay",1,-1],["decay",2,-1],["lin",2,-1],["lin",3,-1],["sub",4,5],["norm",6,-1],["lin",7,-1]],
+      "heads": 1,
+      "nearest_design": "Linear state-space models with repeated poles.",
+      "rationale": "Combines exponential and lag-weighted exponential responses, extending temporal structure beyond one decay."
+    },
+    {
+      "name": "Prefix variance features",
+      "program": [["square",0,-1],["cummean",1,-1],["cummean",0,-1],["square",3,-1],["sub",2,4],["norm",5,-1],["lin",6,-1]],
+      "heads": 1,
+      "nearest_design": "Statistical pooling using first and second moments; this causal mixer is unknown, not evidence of novelty.",
+      "rationale": "Exposes prefix variability rather than only its mean, potentially identifying changing token mixtures."
+    },
+    {
+      "name": "Adjacent bilinear features",
+      "program": [["lin",0,-1],["shift",1,-1],["mul",1,2],["norm",3,-1],["lin",4,-1]],
+      "heads": 1,
+      "nearest_design": "Multiplicative or bilinear convolutional interactions.",
+      "rationale": "Encodes neighboring-token conjunctions cheaply, supporting byte bigrams and marker-content associations."
+    },
+    {
+      "name": "Diagonal associative prefix memory",
+      "program": [["lin",0,-1],["lin",0,-1],["mul",1,2],["cummean",3,-1],["lin",0,-1],["mul",4,5],["lin",6,-1]],
+      "heads": 1,
+      "nearest_design": "Fast-weight associative memory (Ba et al., 2016), restricted to diagonal state and mean accumulation.",
+      "rationale": "Tests compact multiplicative storage and query-conditioned reading without a full pairwise attention map."
+    },
+    {
+      "name": "Previous-marker write gate",
+      "program": [["lin",0,-1],["sigmoid",1,-1],["shift",2,-1],["lin",0,-1],["mul",3,4],["decay",5,-1],["lin",6,-1]],
+      "heads": 1,
+      "nearest_design": "Gated recurrent memory with an explicitly delayed input gate.",
+      "rationale": "Uses the preceding token to decide whether current content enters memory, matching marker-then-content tasks."
+    },
+    {
+      "name": "Token-only gated control",
+      "program": [["lin",0,-1],["relu",1,-1],["lin",0,-1],["sigmoid",3,-1],["mul",2,4],["lin",5,-1]],
+      "heads": 1,
+      "nearest_design": "Gated linear units (Dauphin et al., 2017), with a ReLU value branch.",
+      "rationale": "A no-mixing control quantifies the value of temporal communication under the same parameter budget."
+    },
+    {
+      "name": "Attention plus local convolution",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["exp",4,-1],["norm",5,-1],["apply",6,3],["shift",0,-1],["lin",8,-1],["add",7,9],["lin",10,-1]],
+      "heads": 4,
+      "nearest_design": "Conformer (Gulati et al., 2020), simplified to parallel attention and a delayed linear branch.",
+      "rationale": "Combines exact content retrieval with a dedicated local path for byte transitions."
+    },
+    {
+      "name": "Attention plus prefix statistics",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["exp",4,-1],["norm",5,-1],["apply",6,3],["cummean",3,-1],["add",7,8],["lin",9,-1]],
+      "heads": 4,
+      "nearest_design": "Transformer combined with Average Attention Network-style pooling.",
+      "rationale": "Supplies both selective retrieval and broad prefix statistics for the mixed task objective."
+    },
+    {
+      "name": "Gated attention-recurrence blend",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["exp",4,-1],["norm",5,-1],["apply",6,3],["decay",3,-1],["sigmoid",0,-1],["sub",7,8],["mul",9,10],["add",8,11]],
+      "heads": 4,
+      "nearest_design": "Attention-recurrence hybrids; this fixed-decay convex blend is unknown, not evidence of novelty.",
+      "rationale": "Chooses per channel between content-addressed retrieval and recency-weighted state using a parameter-free gate."
+    },
+    {
+      "name": "Gated attention readout",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["exp",4,-1],["norm",5,-1],["apply",6,3],["lin",0,-1],["sigmoid",8,-1],["mul",7,9],["lin",10,-1]],
+      "heads": 4,
+      "nearest_design": "Gated attention; related to Gated Attention Units, with conventional softmax attention.",
+      "rationale": "Lets queries suppress irrelevant retrieved channels before the output projection."
+    },
+    {
+      "name": "Feature-selected queries",
+      "program": [["lin",0,-1],["lin",0,-1],["sigmoid",2,-1],["mul",1,3],["lin",0,-1],["lin",0,-1],["score",4,5],["exp",7,-1],["norm",8,-1],["apply",9,6],["lin",10,-1]],
+      "heads": 4,
+      "nearest_design": "Multiplicatively gated query projection within Transformer attention.",
+      "rationale": "Provides nonlinear query formation so token roles can select different matching features."
+    },
+    {
+      "name": "Marker-gated attention values",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["lin",0,-1],["shift",4,-1],["sigmoid",5,-1],["mul",3,6],["score",1,2],["exp",8,-1],["norm",9,-1],["apply",10,7],["lin",11,-1]],
+      "heads": 4,
+      "nearest_design": "Gated-value Transformer attention with a delayed gate.",
+      "rationale": "Allows preceding markers to regulate stored values while preserving content-addressed retrieval."
+    },
+    {
+      "name": "Prefix-contextual queries",
+      "program": [["cummean",0,-1],["add",0,1],["lin",2,-1],["lin",0,-1],["lin",0,-1],["score",3,4],["exp",6,-1],["norm",7,-1],["apply",8,5],["lin",9,-1]],
+      "heads": 4,
+      "nearest_design": "Context-aware self-attention with causal pooled query context.",
+      "rationale": "Conditions retrieval on the current token and accumulated prefix, potentially distinguishing task phases."
+    },
+    {
+      "name": "Prefix-centered keys",
+      "program": [["cummean",0,-1],["sub",0,1],["lin",0,-1],["lin",2,-1],["lin",0,-1],["score",3,4],["exp",6,-1],["norm",7,-1],["apply",8,5],["lin",9,-1]],
+      "heads": 4,
+      "nearest_design": "Unknown, not evidence of novelty.",
+      "rationale": "Matches against deviations from each position's prefix average, potentially reducing common-background interference."
+    },
+    {
+      "name": "Attention over recurrent summaries",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["decay",3,-1],["norm",4,-1],["score",1,2],["exp",6,-1],["norm",7,-1],["apply",8,5],["lin",9,-1]],
+      "heads": 4,
+      "nearest_design": "Attention over recurrent hidden states, as in early attention-based recurrent models.",
+      "rationale": "Each retrieved value summarizes preceding context, enabling one lookup to recover a local history."
+    },
+    {
+      "name": "Bilinear bigram keys",
+      "program": [["shift",0,-1],["lin",1,-1],["lin",0,-1],["mul",2,3],["lin",0,-1],["lin",0,-1],["score",5,4],["exp",7,-1],["norm",8,-1],["apply",9,6],["lin",10,-1]],
+      "heads": 4,
+      "nearest_design": "Convolutional/contextual key attention, with bilinear rather than additive local features.",
+      "rationale": "Addresses ordered adjacent-token conjunctions, potentially separating repeated keys appearing in different contexts."
+    },
+    {
+      "name": "Hard recall plus event frequency",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["hardmax",4,-1],["apply",5,3],["lin",0,-1],["sigmoid",7,-1],["cummean",8,-1],["add",6,9],["lin",10,-1]],
+      "heads": 4,
+      "nearest_design": "Hard attention combined with causal Deep Sets-style aggregation.",
+      "rationale": "Pairs discrete retrieval with a separate soft event-frequency signal for counting-related tasks."
+    },
+    {
+      "name": "Novelty-gated retrieval",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["exp",4,-1],["norm",5,-1],["apply",6,3],["cummean",0,-1],["sub",0,8],["sigmoid",9,-1],["mul",7,10],["lin",11,-1]],
+      "heads": 4,
+      "nearest_design": "Unknown, not evidence of novelty.",
+      "rationale": "Uses deviation from prefix context to gate retrieval, testing whether unusual token features should receive more memory."
+    },
+    {
+      "name": "Adaptive two-hop retrieval",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["exp",4,-1],["norm",5,-1],["apply",6,3],["score",7,2],["exp",8,-1],["norm",9,-1],["apply",10,3],["lin",11,-1]],
+      "heads": 4,
+      "nearest_design": "End-to-End Memory Networks (Sukhbaatar et al., 2015), adapted to causal attention with shared memory.",
+      "rationale": "Uses the first retrieved content as a second query, supporting chained associations within one block."
+    },
+    {
+      "name": "Recurrently accumulated retrieval",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["exp",4,-1],["norm",5,-1],["apply",6,3],["decay",7,-1],["norm",8,-1],["lin",9,-1]],
+      "heads": 4,
+      "nearest_design": "Attention-recurrence hybrids; here a fixed recurrence follows attention.",
+      "rationale": "Carries retrieved information forward, potentially helping outputs that span several tokens after one retrieval."
+    },
+    {
+      "name": "Dual-context attention scores",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["shift",0,-1],["score",0,5],["add",4,6],["exp",7,-1],["norm",8,-1],["apply",9,3],["lin",10,-1]],
+      "heads": 4,
+      "nearest_design": "Contextual-key Transformer attention; related to induction-style shifted-key matching.",
+      "rationale": "Combines learned current-token matching with explicit predecessor similarity to disambiguate paired sequences."
+    },
+    {
+      "name": "Prefix-conditioned retrieved features",
+      "program": [["lin",0,-1],["lin",0,-1],["lin",0,-1],["score",1,2],["exp",4,-1],["norm",5,-1],["apply",6,3],["cummean",0,-1],["lin",8,-1],["mul",7,9],["lin",10,-1]],
+      "heads": 4,
+      "nearest_design": "Multiplicative context gating applied to Transformer attention.",
+      "rationale": "Combines retrieved identities with global prefix statistics, testing interactions between recall and counting signals."
+    }
+  ]
+}

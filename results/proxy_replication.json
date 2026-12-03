@@ -1,0 +1,2814 @@
+[
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Nonlinear contextual keys (LLM recursive #1)",
+      "heads": 4,
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "relu",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          6,
+          5
+        ],
+        [
+          "exp",
+          7,
+          -1
+        ],
+        [
+          "norm",
+          8,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          9,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ]
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 90216,
+    "width": 52,
+    "score": 0.32870247413600184,
+    "metrics": {
+      "lm_loss": 2.538297176361084,
+      "lm_accuracy": 0.2744140625,
+      "recall_loss": 0.06232382170855999,
+      "recall_accuracy": 0.990234375,
+      "copy_loss": 0.9937407076358795,
+      "copy_accuracy": 0.681640625,
+      "count_loss": 1.3202139735221863,
+      "count_accuracy": 0.472900390625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 70.39976033300627,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "ncka",
+    "stage": "proxy_val"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Nonlinear contextual keys (LLM recursive #1)",
+      "heads": 4,
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "relu",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          6,
+          5
+        ],
+        [
+          "exp",
+          7,
+          -1
+        ],
+        [
+          "norm",
+          8,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          9,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ]
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 90216,
+    "width": 52,
+    "score": 0.3252392831767823,
+    "metrics": {
+      "lm_loss": 2.485815167427063,
+      "lm_accuracy": 0.2822265625,
+      "recall_loss": 0.21551678329706192,
+      "recall_accuracy": 0.951171875,
+      "copy_loss": 1.1610739827156067,
+      "copy_accuracy": 0.66015625,
+      "count_loss": 0.9875207245349884,
+      "count_accuracy": 0.604736328125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 69.80745858408045,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "ncka",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Nonlinear contextual keys (LLM recursive #1)",
+      "heads": 4,
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "relu",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          6,
+          5
+        ],
+        [
+          "exp",
+          7,
+          -1
+        ],
+        [
+          "norm",
+          8,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          9,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ]
+    },
+    "seed": 202,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 90216,
+    "width": 52,
+    "score": 0.4945138475207918,
+    "metrics": {
+      "lm_loss": 2.4919209480285645,
+      "lm_accuracy": 0.27490234375,
+      "recall_loss": 2.0078646540641785,
+      "recall_accuracy": 0.37890625,
+      "copy_loss": 1.208850920200348,
+      "copy_accuracy": 0.642578125,
+      "count_loss": 1.021658018231392,
+      "count_accuracy": 0.5625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 69.35482583299745,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "ncka",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Nonlinear contextual keys (LLM recursive #1)",
+      "heads": 4,
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "relu",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          6,
+          5
+        ],
+        [
+          "exp",
+          7,
+          -1
+        ],
+        [
+          "norm",
+          8,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          9,
+          10
+        ],
+        [
+          "lin",
+          11,
+          -1
+        ]
+      ]
+    },
+    "seed": 303,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 90216,
+    "width": 52,
+    "score": 0.49908885341302,
+    "metrics": {
+      "lm_loss": 2.5147284269332886,
+      "lm_accuracy": 0.274658203125,
+      "recall_loss": 2.143658936023712,
+      "recall_accuracy": 0.341796875,
+      "copy_loss": 1.2795475125312805,
+      "copy_accuracy": 0.603515625,
+      "count_loss": 0.8545018434524536,
+      "count_accuracy": 0.705322265625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 70.23680295899976,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "ncka",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Convolutional context keys (LLM recursive #2)",
+      "heads": 4,
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          5,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          9
+        ],
+        [
+          "lin",
+          10,
+          -1
+        ]
+      ]
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 90216,
+    "width": 52,
+    "score": 0.31964893109855885,
+    "metrics": {
+      "lm_loss": 2.5407713055610657,
+      "lm_accuracy": 0.27099609375,
+      "recall_loss": 0.022173059172928333,
+      "recall_accuracy": 1.0,
+      "copy_loss": 1.0088064670562744,
+      "copy_accuracy": 0.697265625,
+      "count_loss": 1.2436549067497253,
+      "count_accuracy": 0.491943359375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 70.32978091703262,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "cka_linear",
+    "stage": "proxy_val"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Convolutional context keys (LLM recursive #2)",
+      "heads": 4,
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          5,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          9
+        ],
+        [
+          "lin",
+          10,
+          -1
+        ]
+      ]
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 90216,
+    "width": 52,
+    "score": 0.32155919127566807,
+    "metrics": {
+      "lm_loss": 2.482500731945038,
+      "lm_accuracy": 0.28369140625,
+      "recall_loss": 0.04206568282097578,
+      "recall_accuracy": 1.0,
+      "copy_loss": 1.0474337190389633,
+      "copy_accuracy": 0.6640625,
+      "count_loss": 1.2354557812213898,
+      "count_accuracy": 0.5166015625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 69.82127549999859,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "cka_linear",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Convolutional context keys (LLM recursive #2)",
+      "heads": 4,
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          5,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          9
+        ],
+        [
+          "lin",
+          10,
+          -1
+        ]
+      ]
+    },
+    "seed": 202,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 90216,
+    "width": 52,
+    "score": 0.5264113421329433,
+    "metrics": {
+      "lm_loss": 2.479829788208008,
+      "lm_accuracy": 0.274169921875,
+      "recall_loss": 2.4324958324432373,
+      "recall_accuracy": 0.220703125,
+      "copy_loss": 1.2180767059326172,
+      "copy_accuracy": 0.6484375,
+      "count_loss": 0.9476011693477631,
+      "count_accuracy": 0.62890625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 94.15918170905206,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "cka_linear",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Convolutional context keys (LLM recursive #2)",
+      "heads": 4,
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "add",
+          2,
+          3
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          5,
+          4
+        ],
+        [
+          "exp",
+          6,
+          -1
+        ],
+        [
+          "norm",
+          7,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          8,
+          9
+        ],
+        [
+          "lin",
+          10,
+          -1
+        ]
+      ]
+    },
+    "seed": 303,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 90216,
+    "width": 52,
+    "score": 0.37739521818876365,
+    "metrics": {
+      "lm_loss": 2.516058623790741,
+      "lm_accuracy": 0.2822265625,
+      "recall_loss": 0.5495077222585678,
+      "recall_accuracy": 0.857421875,
+      "copy_loss": 1.237963855266571,
+      "copy_accuracy": 0.634765625,
+      "count_loss": 1.1399460136890411,
+      "count_accuracy": 0.533935546875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 95.96534616698045,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "cka_linear",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Shifted attention with diagonal side memory (LLM recursive #3)",
+      "heads": 4,
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          7
+        ],
+        [
+          "mul",
+          2,
+          7
+        ],
+        [
+          "cummean",
+          9,
+          -1
+        ],
+        [
+          "mul",
+          10,
+          3
+        ],
+        [
+          "add",
+          8,
+          11
+        ]
+      ]
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98056,
+    "width": 60,
+    "score": 0.32543618128933943,
+    "metrics": {
+      "lm_loss": 2.504054069519043,
+      "lm_accuracy": 0.27685546875,
+      "recall_loss": 0.02730763121508062,
+      "recall_accuracy": 0.99609375,
+      "copy_loss": 1.6985540986061096,
+      "copy_accuracy": 0.498046875,
+      "count_loss": 0.6313139796257019,
+      "count_accuracy": 0.785400390625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 100.22970362496562,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "shift_diagmem",
+    "stage": "proxy_val"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Shifted attention with diagonal side memory (LLM recursive #3)",
+      "heads": 4,
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          7
+        ],
+        [
+          "mul",
+          2,
+          7
+        ],
+        [
+          "cummean",
+          9,
+          -1
+        ],
+        [
+          "mul",
+          10,
+          3
+        ],
+        [
+          "add",
+          8,
+          11
+        ]
+      ]
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98056,
+    "width": 60,
+    "score": 0.3286785942861463,
+    "metrics": {
+      "lm_loss": 2.4875736236572266,
+      "lm_accuracy": 0.287109375,
+      "recall_loss": 0.03159636305645108,
+      "recall_accuracy": 0.9921875,
+      "copy_loss": 1.8191556930541992,
+      "copy_accuracy": 0.42578125,
+      "count_loss": 0.5506233870983124,
+      "count_accuracy": 0.80419921875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 100.40847154101357,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "shift_diagmem",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Shifted attention with diagonal side memory (LLM recursive #3)",
+      "heads": 4,
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          7
+        ],
+        [
+          "mul",
+          2,
+          7
+        ],
+        [
+          "cummean",
+          9,
+          -1
+        ],
+        [
+          "mul",
+          10,
+          3
+        ],
+        [
+          "add",
+          8,
+          11
+        ]
+      ]
+    },
+    "seed": 202,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98056,
+    "width": 60,
+    "score": 0.35700139861797575,
+    "metrics": {
+      "lm_loss": 2.4700233936309814,
+      "lm_accuracy": 0.283203125,
+      "recall_loss": 0.019925118191167712,
+      "recall_accuracy": 1.0,
+      "copy_loss": 2.1175377368927,
+      "copy_accuracy": 0.36328125,
+      "count_loss": 0.5867976546287537,
+      "count_accuracy": 0.803466796875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 99.85795479104854,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "shift_diagmem",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Shifted attention with diagonal side memory (LLM recursive #3)",
+      "heads": 4,
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          3,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          7
+        ],
+        [
+          "mul",
+          2,
+          7
+        ],
+        [
+          "cummean",
+          9,
+          -1
+        ],
+        [
+          "mul",
+          10,
+          3
+        ],
+        [
+          "add",
+          8,
+          11
+        ]
+      ]
+    },
+    "seed": 303,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98056,
+    "width": 60,
+    "score": 0.3524486141564739,
+    "metrics": {
+      "lm_loss": 2.4763954281806946,
+      "lm_accuracy": 0.29833984375,
+      "recall_loss": 0.027870783116668463,
+      "recall_accuracy": 0.99609375,
+      "copy_loss": 1.8772729635238647,
+      "copy_accuracy": 0.408203125,
+      "count_loss": 0.7654387503862381,
+      "count_accuracy": 0.668212890625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 98.85046658397187,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "shift_diagmem",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Previous-key current-value attention (LLM zero-shot #1)",
+      "heads": 4,
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          2,
+          3
+        ],
+        [
+          "exp",
+          5,
+          -1
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "apply",
+          7,
+          4
+        ],
+        [
+          "lin",
+          8,
+          -1
+        ]
+      ]
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 94784,
+    "width": 56,
+    "score": 0.3841823243703352,
+    "metrics": {
+      "lm_loss": 2.5233888030052185,
+      "lm_accuracy": 0.267822265625,
+      "recall_loss": 0.011427704012021422,
+      "recall_accuracy": 1.0,
+      "copy_loss": 1.9318949282169342,
+      "copy_accuracy": 0.41015625,
+      "count_loss": 1.0557012856006622,
+      "count_accuracy": 0.5361328125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 86.17021741694771,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "prev_key_curr_val",
+    "stage": "proxy_val"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Previous-key current-value attention (LLM zero-shot #1)",
+      "heads": 4,
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          2,
+          3
+        ],
+        [
+          "exp",
+          5,
+          -1
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "apply",
+          7,
+          4
+        ],
+        [
+          "lin",
+          8,
+          -1
+        ]
+      ]
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 94784,
+    "width": 56,
+    "score": 0.40666926311820795,
+    "metrics": {
+      "lm_loss": 2.4946301579475403,
+      "lm_accuracy": 0.28662109375,
+      "recall_loss": 0.034790819976478815,
+      "recall_accuracy": 0.998046875,
+      "copy_loss": 2.352176010608673,
+      "copy_accuracy": 0.263671875,
+      "count_loss": 0.8758245408535004,
+      "count_accuracy": 0.650634765625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 87.75607374997344,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "prev_key_curr_val",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Previous-key current-value attention (LLM zero-shot #1)",
+      "heads": 4,
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          2,
+          3
+        ],
+        [
+          "exp",
+          5,
+          -1
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "apply",
+          7,
+          4
+        ],
+        [
+          "lin",
+          8,
+          -1
+        ]
+      ]
+    },
+    "seed": 202,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 94784,
+    "width": 56,
+    "score": 0.3858211857842925,
+    "metrics": {
+      "lm_loss": 2.5114071369171143,
+      "lm_accuracy": 0.264892578125,
+      "recall_loss": 0.021900088526308537,
+      "recall_accuracy": 1.0,
+      "copy_loss": 2.2599111199378967,
+      "copy_accuracy": 0.296875,
+      "count_loss": 0.7413790971040726,
+      "count_accuracy": 0.72021484375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 85.02238704101183,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "prev_key_curr_val",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "Previous-key current-value attention (LLM zero-shot #1)",
+      "heads": 4,
+      "program": [
+        [
+          "shift",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          2,
+          3
+        ],
+        [
+          "exp",
+          5,
+          -1
+        ],
+        [
+          "norm",
+          6,
+          -1
+        ],
+        [
+          "apply",
+          7,
+          4
+        ],
+        [
+          "lin",
+          8,
+          -1
+        ]
+      ]
+    },
+    "seed": 303,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 94784,
+    "width": 56,
+    "score": 0.4148543652322878,
+    "metrics": {
+      "lm_loss": 2.5182603001594543,
+      "lm_accuracy": 0.277099609375,
+      "recall_loss": 0.01608570897951722,
+      "recall_accuracy": 1.0,
+      "copy_loss": 2.2191635370254517,
+      "copy_accuracy": 0.302734375,
+      "count_loss": 1.106502741575241,
+      "count_accuracy": 0.548828125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 88.08994216599967,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "prev_key_curr_val",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "rl_0002 (RL 960 #1)",
+      "heads": 1,
+      "program": [
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "mul",
+          0,
+          3
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "mul",
+          3,
+          4
+        ],
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "mul",
+          6,
+          6
+        ],
+        [
+          "sigmoid",
+          3,
+          -1
+        ],
+        [
+          "relu",
+          3,
+          -1
+        ],
+        [
+          "sigmoid",
+          6,
+          -1
+        ],
+        [
+          "cummean",
+          4,
+          -1
+        ]
+      ]
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 99944,
+    "width": 68,
+    "score": 0.6245384056569391,
+    "metrics": {
+      "lm_loss": 2.5438773036003113,
+      "lm_accuracy": 0.2578125,
+      "recall_loss": 2.8025895953178406,
+      "recall_accuracy": 0.08203125,
+      "copy_loss": 2.087509274482727,
+      "copy_accuracy": 0.259765625,
+      "count_loss": 0.7643150389194489,
+      "count_accuracy": 0.791015625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 21.70666487503331,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "rl_960_top1",
+    "stage": "proxy_val"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "rl_0002 (RL 960 #1)",
+      "heads": 1,
+      "program": [
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "mul",
+          0,
+          3
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "mul",
+          3,
+          4
+        ],
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "mul",
+          6,
+          6
+        ],
+        [
+          "sigmoid",
+          3,
+          -1
+        ],
+        [
+          "relu",
+          3,
+          -1
+        ],
+        [
+          "sigmoid",
+          6,
+          -1
+        ],
+        [
+          "cummean",
+          4,
+          -1
+        ]
+      ]
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 99944,
+    "width": 68,
+    "score": 0.634536536447981,
+    "metrics": {
+      "lm_loss": 2.5128857493400574,
+      "lm_accuracy": 0.27294921875,
+      "recall_loss": 2.837893307209015,
+      "recall_accuracy": 0.056640625,
+      "copy_loss": 2.2230144143104553,
+      "copy_accuracy": 0.251953125,
+      "count_loss": 0.7198847830295563,
+      "count_accuracy": 0.781005859375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 21.19876399997156,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "rl_960_top1",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "rl_0002 (RL 960 #1)",
+      "heads": 1,
+      "program": [
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "mul",
+          0,
+          3
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "mul",
+          3,
+          4
+        ],
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "mul",
+          6,
+          6
+        ],
+        [
+          "sigmoid",
+          3,
+          -1
+        ],
+        [
+          "relu",
+          3,
+          -1
+        ],
+        [
+          "sigmoid",
+          6,
+          -1
+        ],
+        [
+          "cummean",
+          4,
+          -1
+        ]
+      ]
+    },
+    "seed": 202,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 99944,
+    "width": 68,
+    "score": 0.6322890120783129,
+    "metrics": {
+      "lm_loss": 2.508428156375885,
+      "lm_accuracy": 0.2685546875,
+      "recall_loss": 2.785520911216736,
+      "recall_accuracy": 0.0703125,
+      "copy_loss": 2.2310277819633484,
+      "copy_accuracy": 0.24609375,
+      "count_loss": 0.7415467649698257,
+      "count_accuracy": 0.787353515625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 21.592934291926213,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "rl_960_top1",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "rl_0002 (RL 960 #1)",
+      "heads": 1,
+      "program": [
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "shift",
+          1,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "mul",
+          0,
+          3
+        ],
+        [
+          "lin",
+          1,
+          -1
+        ],
+        [
+          "mul",
+          3,
+          4
+        ],
+        [
+          "exp",
+          0,
+          -1
+        ],
+        [
+          "mul",
+          6,
+          6
+        ],
+        [
+          "sigmoid",
+          3,
+          -1
+        ],
+        [
+          "relu",
+          3,
+          -1
+        ],
+        [
+          "sigmoid",
+          6,
+          -1
+        ],
+        [
+          "cummean",
+          4,
+          -1
+        ]
+      ]
+    },
+    "seed": 303,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 99944,
+    "width": 68,
+    "score": 0.6343361632235811,
+    "metrics": {
+      "lm_loss": 2.5181820392608643,
+      "lm_accuracy": 0.27685546875,
+      "recall_loss": 2.7575374841690063,
+      "recall_accuracy": 0.09765625,
+      "copy_loss": 2.2058067321777344,
+      "copy_accuracy": 0.2578125,
+      "count_loss": 0.8125779330730438,
+      "count_accuracy": 0.646728515625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 21.771989000029862,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "rl_960_top1",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "random_0617 (Random 960 #1)",
+      "heads": 1,
+      "program": [
+        [
+          "cummean",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "sigmoid",
+          0,
+          -1
+        ],
+        [
+          "square",
+          1,
+          -1
+        ],
+        [
+          "decay",
+          1,
+          -1
+        ],
+        [
+          "square",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          6,
+          -1
+        ],
+        [
+          "sigmoid",
+          5,
+          -1
+        ],
+        [
+          "relu",
+          7,
+          -1
+        ],
+        [
+          "square",
+          5,
+          -1
+        ],
+        [
+          "square",
+          2,
+          -1
+        ]
+      ]
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98176,
+    "width": 72,
+    "score": 0.6182985055896599,
+    "metrics": {
+      "lm_loss": 2.557372570037842,
+      "lm_accuracy": 0.252685546875,
+      "recall_loss": 2.668912410736084,
+      "recall_accuracy": 0.12109375,
+      "copy_loss": 2.2658361196517944,
+      "copy_accuracy": 0.263671875,
+      "count_loss": 0.643715038895607,
+      "count_accuracy": 0.778076171875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 21.03959704202134,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "random_960_top1",
+    "stage": "proxy_val"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "random_0617 (Random 960 #1)",
+      "heads": 1,
+      "program": [
+        [
+          "cummean",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "sigmoid",
+          0,
+          -1
+        ],
+        [
+          "square",
+          1,
+          -1
+        ],
+        [
+          "decay",
+          1,
+          -1
+        ],
+        [
+          "square",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          6,
+          -1
+        ],
+        [
+          "sigmoid",
+          5,
+          -1
+        ],
+        [
+          "relu",
+          7,
+          -1
+        ],
+        [
+          "square",
+          5,
+          -1
+        ],
+        [
+          "square",
+          2,
+          -1
+        ]
+      ]
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98176,
+    "width": 72,
+    "score": 0.6183326683309165,
+    "metrics": {
+      "lm_loss": 2.530961334705353,
+      "lm_accuracy": 0.27197265625,
+      "recall_loss": 2.697066843509674,
+      "recall_accuracy": 0.12890625,
+      "copy_loss": 2.263308107852936,
+      "copy_accuracy": 0.248046875,
+      "count_loss": 0.6316731125116348,
+      "count_accuracy": 0.7841796875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 20.395952333929017,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "random_960_top1",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "random_0617 (Random 960 #1)",
+      "heads": 1,
+      "program": [
+        [
+          "cummean",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "sigmoid",
+          0,
+          -1
+        ],
+        [
+          "square",
+          1,
+          -1
+        ],
+        [
+          "decay",
+          1,
+          -1
+        ],
+        [
+          "square",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          6,
+          -1
+        ],
+        [
+          "sigmoid",
+          5,
+          -1
+        ],
+        [
+          "relu",
+          7,
+          -1
+        ],
+        [
+          "square",
+          5,
+          -1
+        ],
+        [
+          "square",
+          2,
+          -1
+        ]
+      ]
+    },
+    "seed": 202,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98176,
+    "width": 72,
+    "score": 0.6064668395418662,
+    "metrics": {
+      "lm_loss": 2.512696623802185,
+      "lm_accuracy": 0.2705078125,
+      "recall_loss": 2.746091365814209,
+      "recall_accuracy": 0.107421875,
+      "copy_loss": 2.20990651845932,
+      "copy_accuracy": 0.26171875,
+      "count_loss": 0.5135862827301025,
+      "count_accuracy": 0.8525390625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 20.2327237080317,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "random_960_top1",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "random_0617 (Random 960 #1)",
+      "heads": 1,
+      "program": [
+        [
+          "cummean",
+          0,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "norm",
+          1,
+          -1
+        ],
+        [
+          "sigmoid",
+          0,
+          -1
+        ],
+        [
+          "square",
+          1,
+          -1
+        ],
+        [
+          "decay",
+          1,
+          -1
+        ],
+        [
+          "square",
+          4,
+          -1
+        ],
+        [
+          "lin",
+          6,
+          -1
+        ],
+        [
+          "sigmoid",
+          5,
+          -1
+        ],
+        [
+          "relu",
+          7,
+          -1
+        ],
+        [
+          "square",
+          5,
+          -1
+        ],
+        [
+          "square",
+          2,
+          -1
+        ]
+      ]
+    },
+    "seed": 303,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98176,
+    "width": 72,
+    "score": 0.6124865104502576,
+    "metrics": {
+      "lm_loss": 2.5139206051826477,
+      "lm_accuracy": 0.282958984375,
+      "recall_loss": 2.6698153018951416,
+      "recall_accuracy": 0.12890625,
+      "copy_loss": 2.2928141951560974,
+      "copy_accuracy": 0.23828125,
+      "count_loss": 0.5731029659509659,
+      "count_accuracy": 0.861083984375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 19.864170416956767,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "random_960_top1",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "standard_softmax_4h",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ],
+        [
+          "lin",
+          7,
+          -1
+        ]
+      ],
+      "heads": 4
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 94784,
+    "width": 56,
+    "score": 0.5797124740112368,
+    "metrics": {
+      "lm_loss": 2.5658952593803406,
+      "lm_accuracy": 0.257080078125,
+      "recall_loss": 2.746524751186371,
+      "recall_accuracy": 0.10546875,
+      "copy_loss": 1.1328944563865662,
+      "copy_accuracy": 0.625,
+      "count_loss": 1.266850233078003,
+      "count_accuracy": 0.506591796875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 76.95232570799999,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "standard_softmax_4h",
+    "stage": "proxy_val"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "standard_softmax_4h",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ],
+        [
+          "lin",
+          7,
+          -1
+        ]
+      ],
+      "heads": 4
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 94784,
+    "width": 56,
+    "score": 0.5584804888668004,
+    "metrics": {
+      "lm_loss": 2.516874849796295,
+      "lm_accuracy": 0.2705078125,
+      "recall_loss": 2.797035038471222,
+      "recall_accuracy": 0.064453125,
+      "copy_loss": 1.2002252340316772,
+      "copy_accuracy": 0.591796875,
+      "count_loss": 0.9380491226911545,
+      "count_accuracy": 0.653564453125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 76.58629512507468,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "standard_softmax_4h",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "standard_softmax_4h",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ],
+        [
+          "lin",
+          7,
+          -1
+        ]
+      ],
+      "heads": 4
+    },
+    "seed": 202,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 94784,
+    "width": 56,
+    "score": 0.5565113358845417,
+    "metrics": {
+      "lm_loss": 2.52181077003479,
+      "lm_accuracy": 0.2705078125,
+      "recall_loss": 2.7881115674972534,
+      "recall_accuracy": 0.091796875,
+      "copy_loss": 1.1449939161539078,
+      "copy_accuracy": 0.595703125,
+      "count_loss": 0.9778973460197449,
+      "count_accuracy": 0.62890625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 74.16960395791102,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "standard_softmax_4h",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "standard_softmax_4h",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ],
+        [
+          "lin",
+          7,
+          -1
+        ]
+      ],
+      "heads": 4
+    },
+    "seed": 303,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 94784,
+    "width": 56,
+    "score": 0.54938889475183,
+    "metrics": {
+      "lm_loss": 2.5054718255996704,
+      "lm_accuracy": 0.2685546875,
+      "recall_loss": 2.7854995727539062,
+      "recall_accuracy": 0.083984375,
+      "copy_loss": 1.2146521210670471,
+      "copy_accuracy": 0.58203125,
+      "count_loss": 0.8400302082300186,
+      "count_accuracy": 0.686767578125
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 76.79490408301353,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "standard_softmax_4h",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "softmax_4h",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ]
+      ],
+      "heads": 4
+    },
+    "seed": 0,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "val",
+    "params": 98056,
+    "width": 60,
+    "score": 0.5439375552929736,
+    "metrics": {
+      "lm_loss": 2.5580482482910156,
+      "lm_accuracy": 0.25927734375,
+      "recall_loss": 2.7702282667160034,
+      "recall_accuracy": 0.072265625,
+      "copy_loss": 1.033756971359253,
+      "copy_accuracy": 0.634765625,
+      "count_loss": 0.9494511634111404,
+      "count_accuracy": 0.635498046875
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 75.99697708396707,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "softmax_4h",
+    "stage": "proxy_val"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "softmax_4h",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ]
+      ],
+      "heads": 4
+    },
+    "seed": 101,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98056,
+    "width": 60,
+    "score": 0.5489966654750915,
+    "metrics": {
+      "lm_loss": 2.519704043865204,
+      "lm_accuracy": 0.276123046875,
+      "recall_loss": 2.8049886226654053,
+      "recall_accuracy": 0.080078125,
+      "copy_loss": 1.0337208956480026,
+      "copy_accuracy": 0.64453125,
+      "count_loss": 0.9900063127279282,
+      "count_accuracy": 0.59912109375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 74.42012012493797,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "softmax_4h",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "softmax_4h",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ]
+      ],
+      "heads": 4
+    },
+    "seed": 202,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98056,
+    "width": 60,
+    "score": 0.5626461370851558,
+    "metrics": {
+      "lm_loss": 2.5051096081733704,
+      "lm_accuracy": 0.27783203125,
+      "recall_loss": 2.834428369998932,
+      "recall_accuracy": 0.076171875,
+      "copy_loss": 1.1777368783950806,
+      "copy_accuracy": 0.607421875,
+      "count_loss": 0.9752252846956253,
+      "count_accuracy": 0.617431640625
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 45.436614958103746,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "softmax_4h",
+    "stage": "proxy_fresh"
+  },
+  {
+    "learning_rate": 0.003,
+    "proposal": {
+      "name": "softmax_4h",
+      "program": [
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "lin",
+          0,
+          -1
+        ],
+        [
+          "score",
+          1,
+          2
+        ],
+        [
+          "exp",
+          4,
+          -1
+        ],
+        [
+          "norm",
+          5,
+          -1
+        ],
+        [
+          "apply",
+          6,
+          3
+        ]
+      ],
+      "heads": 4
+    },
+    "seed": 303,
+    "budget": 100000,
+    "layers": 2,
+    "steps": 1200,
+    "batch": 16,
+    "seq": 64,
+    "split": "test",
+    "params": 98056,
+    "width": 60,
+    "score": 0.5483147193304445,
+    "metrics": {
+      "lm_loss": 2.503511905670166,
+      "lm_accuracy": 0.28076171875,
+      "recall_loss": 2.7743136882781982,
+      "recall_accuracy": 0.056640625,
+      "copy_loss": 1.0537408590316772,
+      "copy_accuracy": 0.623046875,
+      "count_loss": 1.001194328069687,
+      "count_accuracy": 0.599365234375
+    },
+    "status": "ok",
+    "error": null,
+    "seconds": 44.86900645901915,
+    "train_tokens": 1228800,
+    "device": "cpu",
+    "key": "softmax_4h",
+    "stage": "proxy_fresh"
+  }
+]

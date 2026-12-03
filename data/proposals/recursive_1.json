@@ -1,0 +1,88 @@
+{
+  "proposals": [
+    {
+      "name": "Shifted retrieval plus prefix mean",
+      "program": [["lin",0,-1],["shift",1,-1],["lin",0,-1],["lin",0,-1],["score",3,2],["exp",5,-1],["norm",6,-1],["apply",7,4],["cummean",4,-1],["add",8,9],["lin",10,-1]],
+      "heads": 4,
+      "nearest_design": "Induction-head mechanism (Olsson et al., 2022) combined with Average Attention Network prefix averaging (Zhang et al., 2018).",
+      "rationale": "Preserves the successful shifted-key retrieval while adding prefix statistics to address its weak counting result."
+    },
+    {
+      "name": "Shifted retrieval plus local convolution",
+      "program": [["lin",0,-1],["shift",1,-1],["lin",0,-1],["lin",0,-1],["score",3,2],["exp",5,-1],["norm",6,-1],["apply",7,4],["shift",0,-1],["lin",9,-1],["add",8,10],["lin",11,-1]],
+      "heads": 4,
+      "nearest_design": "Induction heads combined with a causal convolution branch; related to convolution-attention hybrids such as Conformer (Gulati et al., 2020).",
+      "rationale": "Combines the observed recall advantage of shifted keys with an independently projected previous-token branch targeting local language patterns."
+    },
+    {
+      "name": "Dual alignment attention",
+      "program": [["lin",0,-1],["lin",0,-1],["shift",2,-1],["score",1,2],["exp",4,-1],["norm",5,-1],["score",1,3],["exp",7,-1],["norm",8,-1],["add",6,9],["apply",10,0],["lin",11,-1]],
+      "heads": 4,
+      "nearest_design": "Transformer attention (Vaswani et al., 2017) combined with the induction-head mechanism (Olsson et al., 2022).",
+      "rationale": "Adds separately normalized current-key and previous-key routes, seeking standard attention's copying strength alongside shifted retrieval's recall strength."
+    },
+    {
+      "name": "Convolutional context keys",
+      "program": [["shift",0,-1],["lin",1,-1],["lin",0,-1],["add",2,3],["lin",0,-1],["score",5,4],["exp",6,-1],["norm",7,-1],["lin",0,-1],["apply",8,9],["lin",10,-1]],
+      "heads": 4,
+      "nearest_design": "Primer (So et al., 2021), loosely related through causal convolution in attention projections; here only keys use a full-matrix two-tap convolution.",
+      "rationale": "Lets each key encode its current token and predecessor with independent maps, allowing learned alignment instead of committing every head to shifted keys."
+    },
+    {
+      "name": "Selective writes into shifted attention",
+      "program": [["lin",0,-1],["shift",1,-1],["lin",0,-1],["score",3,2],["exp",4,-1],["norm",5,-1],["lin",0,-1],["lin",0,-1],["sigmoid",8,-1],["mul",7,9],["apply",6,10],["lin",11,-1]],
+      "heads": 4,
+      "nearest_design": "Induction-head attention with a GLU-style value gate, related to gated linear units (Dauphin et al., 2017).",
+      "rationale": "Gates stored value channels before retrieval, testing whether marker-conditioned suppression improves selective copying without sacrificing learned key matching."
+    },
+    {
+      "name": "Prefix-conditioned retrieval queries",
+      "program": [["cummean",0,-1],["lin",1,-1],["lin",0,-1],["add",2,3],["lin",0,-1],["shift",5,-1],["score",4,6],["exp",7,-1],["norm",8,-1],["lin",0,-1],["apply",9,10],["lin",11,-1]],
+      "heads": 4,
+      "nearest_design": "Transformer attention with prefix-average context, related to Average Attention Network (Zhang et al., 2018); exact combination unknown, not evidence of novelty.",
+      "rationale": "Makes retrieval depend on both the current token and accumulated context, potentially distinguishing copying phases and repeated queries."
+    },
+    {
+      "name": "Squared positive shifted kernel",
+      "program": [["lin",0,-1],["relu",1,-1],["lin",0,-1],["shift",3,-1],["relu",4,-1],["score",2,5],["square",6,-1],["norm",7,-1],["lin",0,-1],["apply",8,9],["lin",10,-1]],
+      "heads": 1,
+      "nearest_design": "Kernel attention in Linear Transformers (Katharopoulos et al., 2020), using a squared ReLU-feature dot-product kernel and explicit pair matrices.",
+      "rationale": "Tests whether shifted alignment rescues positive-kernel recall; squaring increases selectivity while one head provides a larger matching space."
+    },
+    {
+      "name": "Attention plus selectively written decay",
+      "program": [["lin",0,-1],["lin",0,-1],["score",1,2],["exp",3,-1],["norm",4,-1],["lin",0,-1],["apply",5,6],["sigmoid",2,-1],["mul",6,8],["decay",9,-1],["add",7,10],["lin",11,-1]],
+      "heads": 4,
+      "nearest_design": "MEGA (Ma et al., 2023), loosely related through attention and moving-average memory; this uses parallel branches and fixed decay.",
+      "rationale": "Extends the strong copying hybrid with selective memory writes and retains state magnitude, testing whether gating improves counting and distractor rejection."
+    },
+    {
+      "name": "Two-hop shifted memory",
+      "program": [["lin",0,-1],["lin",0,-1],["shift",2,-1],["score",1,3],["exp",4,-1],["norm",5,-1],["lin",0,-1],["apply",6,7],["score",8,2],["exp",9,-1],["norm",10,-1],["apply",11,7]],
+      "heads": 1,
+      "nearest_design": "End-To-End Memory Networks (Sukhbaatar et al., 2015), with a shifted-key first hop and shared value memory.",
+      "rationale": "Uses the first retrieved representation as a second query, testing compositional retrieval; the extra hop may also dilute already-correct associations."
+    },
+    {
+      "name": "Gated dual-timescale accumulator",
+      "program": [["lin",0,-1],["lin",0,-1],["sigmoid",2,-1],["mul",1,3],["cummean",4,-1],["decay",4,-1],["lin",5,-1],["lin",6,-1],["add",7,8],["lin",0,-1],["sigmoid",10,-1],["mul",9,11]],
+      "heads": 1,
+      "nearest_design": "Gated state-space models and Average Attention Network (Zhang et al., 2018); restricted to fixed-decay and prefix-mean states.",
+      "rationale": "Separates persistent prefix statistics from recent activity using learned branch maps and read/write gates; a retrieval-free test of counting and copying."
+    },
+    {
+      "name": "Shifted diagonal association memory",
+      "program": [["lin",0,-1],["shift",1,-1],["lin",0,-1],["mul",2,3],["cummean",4,-1],["lin",0,-1],["mul",5,6],["cummean",3,-1],["add",7,8],["lin",9,-1]],
+      "heads": 1,
+      "nearest_design": "Fast-weight memory (Ba et al., 2016), restricted to diagonal associations, shifted keys, and prefix averaging.",
+      "rationale": "Stores predecessor-current associations in a compact diagonal state and adds plain prefix features; tests whether correct alignment offsets diagonal interference."
+    },
+    {
+      "name": "Gated prefix moment memory",
+      "program": [["lin",0,-1],["cummean",1,-1],["square",1,-1],["cummean",3,-1],["square",2,-1],["sub",4,5],["lin",6,-1],["lin",2,-1],["add",7,8],["lin",0,-1],["sigmoid",10,-1],["mul",9,11]],
+      "heads": 1,
+      "nearest_design": "Deep Sets (Zaheer et al., 2017), adapted to causal prefix pooling with explicit first and second moments.",
+      "rationale": "Provides prefix means and variances without attention, testing richer distributional features for counting; positional embeddings supply length information, but associative recall remains a risk."
+    }
+  ]
+}
